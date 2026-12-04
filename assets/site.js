@@ -1,0 +1,14 @@
+const header = `
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/">LAW<span>BOOTH</span><small>PERSONAL INJURY LAW</small></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="Main navigation"><a href="/personal-injury.html">Personal Injury</a><a href="/car-accidents.html">Car Accidents</a><a href="/slip-and-fall.html">Slip &amp; Fall</a><a href="/about.html">About</a><a href="/faqs.html">FAQs</a><a class="nav-cta" href="/contact.html">Free Case Review</a></nav>
+</div></header>`;
+const footer = `
+<footer class="footer"><div class="container"><div class="footer-grid">
+<div><a class="brand" href="/" style="color:white">LAW<span>BOOTH</span><small style="color:#929aa1">PERSONAL INJURY LAW</small></a><p style="margin-top:22px;max-width:290px">Clear advice. Thoughtful advocacy. A steady hand when life takes an unexpected turn.</p></div>
+<div><h3>Personal Injury</h3><div class="footer-links"><a href="/car-accidents.html">Car accidents</a><a href="/slip-and-fall.html">Slip and fall</a><a href="/motorcycle-accidents.html">Motorcycle accidents</a><a href="/pedestrian-cyclist.html">Pedestrian &amp; cyclist injuries</a><a href="/dog-bites.html">Dog bites</a></div></div>
+<div><h3>Law Booth</h3><div class="footer-links"><a href="/about.html">About the firm</a><a href="/faqs.html">Frequently asked questions</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Legal disclaimer</a></div></div>
+<div><h3>Get in touch</h3><div class="footer-links"><a href="tel:+19055952500">905-595-2500</a><a href="mailto:baqa@lawbooth.ca">baqa@lawbooth.ca</a><span class="small" style="color:#aeb5bb">808 Britannia Road West<br>Suite 212, Mississauga, ON<br>L5V 0A7</span><span class="small" style="color:#aeb5bb">Serving the GTA and surrounding Ontario communities.</span></div></div>
+</div><div class="footer-bottom"><span>© <span id="year"></span> Law Booth Professional Corporation. All rights reserved.</span><span>Regulated by the Law Society of Ontario.</span></div></div></footer><a class="mobile-call" href="tel:+19055952500">Call Law Booth · 905-595-2500</a>`;
+document.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('[data-header]'),f=document.querySelector('[data-footer]');if(h)h.innerHTML=header;if(f)f.innerHTML=footer;const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav');if(b&&n)b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'×':'☰'});const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));});
